@@ -1,3 +1,3 @@
 # Project-1
 
-First Rstudio prohect in MPH 716
+First Rstudio project in MPH 716
