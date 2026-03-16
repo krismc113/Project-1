@@ -1,0 +1,152 @@
+---
+title: "Project1-McDaniel"
+author: "Kristen McDaniel"
+format: docx
+editor: visual
+---
+
+# Introduction
+
+For Project 1, Guinea-Bissau will be examined. Located in West Africa and bordered by Senegal and Guinea, this country is a small, low income country that has a history of colonialism, political instability, and economic fragility (Guinea-Bissau, 1989). It is comprised of a predominantly rural population and has an economy that is largely dependent on agriculture. Guinea-Bissau is consistently ranked among the world's least developed nations and this is gravely due to structural and historical factors that have significantly impacted the health system and public health outcomes (Guinea-Bissau, 1989).
+
+Political instability has greatly complicated health system development and disease response efforts. For instance, chronic governance disruptions have hindered consistent implementation of disease prevention initiatives, such as HIV/AIDS programs (Galjour et al., 2021). Additionally, there is a limitation regarding health research and its surveillance systems are structurally fragile (Kok et al., 2012).
+
+This country is important from a public health perspective because the data presented include life expectancy, population size, and GDP per capita across many countries. These indicators help identify living conditions, as well as patterns and trends across countries and continents. Specifically, they provide insight into the underlying causes of limited access to healthcare and essential services, which contribute to higher mortality rates. In this project, Guinea-Bissau will be used as a case study to better understand how economic and demographic factors relate to health outcomes and overall quality of life.
+
+# Project Set Up
+
+## Load Packages
+
+```{r, include = FALSE}
+library(gapminder)
+library(tidyverse)
+data(gapminder)
+```
+
+## My Country Dataset
+
+```{r}
+country_gb <- gapminder %>%
+  filter(country == "Guinea-Bissau")
+country_gb
+```
+
+## Control Country Dataset
+
+```{r}
+country_us <- gapminder %>%
+  filter(country == "United States")
+country_us
+```
+
+## Descriptive Exploration - Guinea-Bissau
+
+```{r}
+mean_lifeExp <- mean(country_gb$lifeExp)
+sd_lifeExp <- sd(country_gb$lifeExp)
+n_years <- length(unique(country_gb$year))
+```
+
+Across `r n_years` years of available data, the mean life expectancy was `r round(mean_lifeExp, 2)`, with a standard deviation of `r round(sd_lifeExp, 2)`.
+
+## Descriptive Exploration - United States
+
+```{r}
+mean_lifeExp1 <- mean(country_us$lifeExp)
+sd_lifeExp1 <- sd(country_us$lifeExp)
+n_years1 <- length(unique(country_us$year))
+```
+
+Across `r n_years1` years of available data, the mean life expectancy was `r round(mean_lifeExp1, 2)`, with a standard deviation of `r round(sd_lifeExp1, 2)`.
+
+## Combining Data for graph
+
+```{r}
+data_combined <- gapminder %>%
+  filter(country %in% c("United States", "Guinea-Bissau"))
+data_combined
+```
+
+# Figures
+
+## Figure 1
+
+```{r}
+ggplot(data_combined,
+       aes(
+         x = year, 
+        y = lifeExp, 
+        color = country)) +
+      geom_line() +
+      geom_point() +
+      labs(
+        title = "Life Expectancy Over Time for the United States and Guinea-Bissau",
+        x = "Year",
+        y = "Life Expectancy (years)",
+        color = "Country"
+      )
+```
+
+Interpretation: The life expectancy of both the United States and Guinea-Bissau steadily increase over time, with the United States having a drastically higher life expectancy than Guinea-Bissau over all. This disparity may be attributed to differences in access to healthcare, economic resources, infrastructure, education, and public health systems between the two countries.
+
+## Figure 2
+
+```{r}
+ggplot(data_combined,
+       aes(
+         x = pop, 
+        y = gdpPercap, 
+        color = country)) +
+      geom_line() +
+      geom_point() +
+      labs(
+        title = "The Relationship between Population Size and GDP Per Capita for the United States and Guinea-Bissau",
+        x = "Population Size",
+        y = "GDP Per Capita",
+        color = "Country"
+      )
+```
+
+## Figure 2.5 - Guinea-Bissau
+
+```{r}
+ggplot(country_gb,
+       aes(
+         x = pop, 
+        y = gdpPercap, 
+        color = country)) +
+      geom_line() +
+      geom_point() +
+      labs(
+        title = "The Relationship between Population Size and GDP Per Capita for Guinea-Bissau",
+        x = "Population Size",
+        y = "GDP Per Capita",
+        color = "Country"
+      )
+```
+
+Interpretation: For Figure 2, an additional visualization was needed to clearly observe the scale of Guinea-Bissau due to the large differences between the two countries. The GDP per capita of the United States steadily increased over time, while Guinea-Bissau’s GDP per capita fluctuated and ultimately declined as population size increased. Overall, the United States exhibits a substantially higher GDP per capita and population size than Guinea-Bissau. This disparity may be attributed to differences in economic development, industrialization, access to resources, political stability, and investment in infrastructure and social systems.
+
+# Data Limitations and Context
+
+The gapminder dataset contains minimal missingness; however, not every country contains observations for every year, which can impact trend interpretation for certain variables. The dataset spans across multiple decade, which allows for examinations of changes over long periods of time. Since the dataset only focuses on 3 measurable variables, life expectancy, population size, and GDP per capita, it excludes underlying causal mechanisms that can act as drivers for the observed patterns. Factors such as healthcare access and quality, political status and policy decisions, and cultural and historical contexts and influences are not captured.
+
+# Reflection
+
+Exploring this dataset highlighted how factors, such economic indicators and population size, are associated with health outcomes, specifically life expectancy. One of the main takeaways was the disparity between countries like the United States and Guinea-Bissau, particularly how differences in GDP per capita align with large gaps in life expectancy. As one of the world's least developed countries, Guinea-Bissau has a historically low GDP per capita, which heavily relies on agriculture and limited industrial development. These economic constraints shape government spending capacity, infrastructure development, and overall strength of the health system. It was striking to see how persistent these gaps remain over time despite overall global improvements. Reflecting on this analysis, it became clear that life expectancy is not simply a health statistics but a summary measure of social, economic, and political conditions. Moving forward, it would be valuable to explore how other factors, such as healthcare access and quality, health workforce capacity, and public health investment across for different countries correspond with changes in health outcomes.
+
+# References
+
+Fernandes, F. O. L., et al. (2025). Is it feasible to develop a one health surveillance system in a fragile state? The case of Guinea-Bissau. One Health, 21, 101269.
+
+Galjour, J., et al. (2021). Chronic political instability and HIV/AIDS response in Guinea-Bissau: A qualitative study. Infectious Diseases of Poverty, 10(1), 68.
+
+Guinea-Bissau. (1985). Background notes series, 1–4.
+
+Guinea-Bissau. (1989). Background notes series, 1–4. Kok, 
+M. O., et al. (2012). The emergence and current performance of a health research system: Lessons from Guinea Bissau. Health Research Policy and Systems, 10, 5. 
+N'Dure Baboudóttir, F., et al. (2022). Adolescents amid emerging COVID-19 pandemic in Bissau, Guinea-Bissau: A qualitative study. BMJ Paediatrics Open, 6(1). 
+
+Oosterbaan, M. M. (1995). Guinea-Bissau: Maternal mortality assessment. World Health Statistics Quarterly, 48(1), 34–38. 
+
+Rieckmann, A., et al. (2022). Understanding the child mortality decline in Guinea-Bissau: The role of population-level nutritional status measured by mid-upper arm circumference. International Journal of Epidemiology, 51(5), 1522–1532.
